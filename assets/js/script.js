@@ -13,3 +13,25 @@ navLinks.querySelectorAll("a").forEach(function (link) {
         navLinks.classList.remove("active");
     });
 });
+
+// SCROLL REVEAL ANIMATION
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(function (entries) {
+
+    entries.forEach(function (entry) {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(function (element) {
+    observer.observe(element);
+});
